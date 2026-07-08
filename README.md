@@ -134,3 +134,4 @@ Setup details that go beyond the quick-start above, or that differ from what's i
 - **Teaching zones / GPS-to-zone matching** — deferred to v2. `run.teaching_zone_id` / `lesson_note.teaching_zone_id` columns exist (nullable) so the FK can attach later without a migration.
 - **Backcountry** (`partner`, `backcountry_form`, `caic_forecast`) — deferred to v3, no tables yet. `lib/schemas/ampm-form.v1.ts` exists as the placeholder slot per the hard constraint in `PROMPT.md`.
 - **Cron-triggered nightly sync** — the trigger exists in `wrangler.jsonc`; no handler is wired to it yet (v1 only exercises sync manually via `/sync`).
+- **README screenshots** (per `PLANNING.md` §8's portfolio framing) — deliberately not added yet. The seed data is thin placeholder content; screenshots should wait until there's real, accumulated data (actual days/runs/lesson notes from real use) so they show a genuine progression thread rather than a demo fixture.
