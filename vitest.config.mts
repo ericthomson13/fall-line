@@ -38,6 +38,10 @@ export default defineConfig(async () => {
 		],
 		test: {
 			setupFiles: ["./test/setup.ts"],
+			// e2e/*.spec.ts are Playwright tests (npm run test:e2e), not vitest's.
+			// vitest's own defaults are just node_modules/.git — replicate those since setting
+			// `exclude` replaces the default array rather than extending it.
+			exclude: ["**/node_modules/**", "**/.git/**", "**/e2e/**"],
 		},
 	};
 });
