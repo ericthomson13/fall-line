@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the unit test suite before allowing a push. Real D1/KV/R2 via workerd,
+# no network dependency, so this should stay fast enough to run on every push.
+#
+# Activated via: git config core.hooksPath .githooks
+# (a one-time, repo-local setup step — see README "Local development".)
+
+npm test
