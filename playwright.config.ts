@@ -22,8 +22,9 @@ export default defineConfig({
 	},
 	webServer: {
 		command: `npm run dev -- --port ${port}`,
-		url: baseURL,
-		// Locally a server already on the port is only reused when E2E_REUSE_SERVER=1; otherwise a foreign server is an error.
+		// `port` (a TCP check) rather than `url`: any existing listener, HTTP or silent, makes Playwright refuse to start at once instead of hanging on an HTTP probe.
+		port,
+		// Locally a server already on the port is only reused when E2E_REUSE_SERVER=1; otherwise Playwright refuses to start, naming the port.
 		reuseExistingServer: !process.env.CI && process.env.E2E_REUSE_SERVER === "1",
 		timeout: 30_000,
 	},
